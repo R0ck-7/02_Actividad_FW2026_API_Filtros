@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VUE - Dragon Ball API</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="bg-success text-center text-white p-3">
+        <span class="h2">DRAGON BALL API - VUE</span>
+    </header>
+
+    <section class="container-fluid" id="contenedor">
+        <div class="row mt-4" v-if="cargando">
+            <div class="col-12 text-center">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" v-else>
+            <h2 class="col-12 text-center mb-4">Personajes Dragon Ball</h2>
+            
+            <!-- Categorías por raza -->
+            <div v-for="(personajes, raza) in personajesPorRaza" :key="raza" class="col-12">
+                <h3 class="raza-titulo">{{ raza }}</h3>
+                <div class="row">
+                    <div v-for="personaje in personajes" :key="personaje.id" class="col-12 col-md-6 col-lg-4 col-xl-3 mb-4">
+                        <div class="card tarjeta" @click="verDetalle(personaje)">
+                            <img :src="personaje.image" 
+                                 @error="personaje.image='https://via.placeholder.com/200x200?text=Sin+Imagen'" 
+                                 class="card-img-top" 
+                                 :alt="personaje.name">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ personaje.name }}</h5>
+                                <p class="card-text">
+                                    <strong>Raza:</strong> {{ personaje.race || 'Desconocida' }}<br>
+                                    <strong>Género:</strong> {{ personaje.gender || 'No especificado' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para detalle del personaje -->
+        <div v-if="modalVisible" class="modal-personaje" @click="cerrarModal">
+            <div class="modal-contenido" @click.stop>
+                <h3 class="text-success mb-3">{{ personajeSeleccionado.name || 'Nombre no disponible' }}</h3>
+                <img :src="personajeSeleccionado.image" 
+                     @error="personajeSeleccionado.image='https://via.placeholder.com/300x300?text=Imagen+no+disponible'" 
+                     class="img-fluid mb-3" 
+                     :alt="personajeSeleccionado.name">
+                <p><strong>Género:</strong> {{ personajeSeleccionado.gender || 'No especificado' }}</p>
+                <p><strong>Descripción:</strong> {{ personajeSeleccionado.description || 'Sin descripción disponible' }}</p>
+                <button class="btn btn-success mt-3" @click="cerrarModal">Cerrar</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-center text-white p-3">
+        <span class="h2">Frameworks</span>
+    </footer>
+
+    <!-- Vue JS -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/funciones.js"></script>
+</body>
+</html>
